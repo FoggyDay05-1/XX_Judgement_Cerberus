@@ -1,0 +1,68 @@
+# Every Cerberus setting. Edit, save, and run ./run.sh again. No build needed.
+# Distances are metres, speeds m/s, times seconds, unless a comment says otherwise.
+
+swarm:
+  radius: 15.0          # how far each drone stays from the vehicle
+  standoff: 10.0        # push away if closer than this
+  base_alt: 10.0        # drone 1's height
+  alt_step: 3.0         # each next drone flies this much higher
+  min_sep: 6.0          # drones push apart sideways inside this distance
+  max_speed: 8.0
+  max_climb: 2.0
+  kp: 0.8               # how hard a drone corrects its position (higher = sharper)
+  peer_timeout: 1.5     # silent this long: that drone is treated as lost
+  target_timeout: 1.5   # no drone has seen the vehicle for this long: hold position
+  return_timeout: 10.0  # no drone has seen the vehicle for this long: fly home
+  sighting_error: 0.6   # how far off the drones expect a camera sighting to be
+  fence_radius: 150.0   # hold if the vehicle goes further than this from the origin
+
+  wall_clearance: 3.0   # fly at least this far above, or beside, a wall it has found
+
+take_off:               # north, east of each drone's starting spot
+  - [0.0, 4.0]
+  - [0.0, 10.0]
+  - [0.0, 16.0]
+
+radio:                  # the simulated Zigbee/XBee link
+  loss: 0.1             # fraction of packets lost, 0 to 1
+  delay_ms: 40.0
+  jitter_ms: 20.0
+
+target:                 # the vehicle: a plain box driving in a square
+  size: [4.0, 2.0, 1.5] # length, width, height
+  start: [20.0, 0.0]    # north, east of the origin
+  speed: 3.0
+  side: 40.0            # length of each side of the square
+  start_delay: 20.0     # waits this long before moving off
+
+# Walls block the cameras and are solid. Delete any, or use "walls: []" for none.
+# The drones are NOT told about these. They have to find them with the sensor below.
+# center is north, east. heading_deg is the way the wall runs: 0 = north, 90 = east.
+# Keep them under 15 m high, off the vehicle's route, and 5 m from the take-off spots.
+walls:
+  - {center: [40.0, -7.0], length: 16.0, height: 6.0, heading_deg: 0}
+  - {center: [68.0, 20.0], length: 14.0, height: 12.0, heading_deg: 90}
+  - {center: [48.0, 20.0], length: 12.0, height: 8.0, heading_deg: 90}
+
+wall_sensor:            # placeholder 3D laser scanner on each drone
+  range: 20.0
+  step_deg: 5.0         # angle between beams (smaller = finer, more computing)
+  down_up_deg: [-60.0, 15.0]
+  error: 0.1            # typical error of one hit, metres
+
+camera:                 # placeholder gimbal camera: geometry only, no video
+  view_width_deg: 60.0
+  aspect: 1.78          # picture width / height
+  turn_speed_deg: 90.0  # how fast the gimbal turns, degrees per second
+  pitch_range_deg: [-90.0, 20.0]  # straight down to slightly up
+  position_error: 0.5   # simulated: typical error of one sighting, metres
+  miss_rate: 0.1        # simulated: fraction of looks where the vehicle is not recognised
+
+hexacopter:             # rough S550 figures; replace with measured ones
+  mass_kg: 2.2          # total, without propellers
+  arm_length: 0.275     # centre to motor
+  motor_max_thrust_n: 8.5
+  propeller_radius: 0.127
+
+# Shared zero point (latitude, longitude). This is PX4's Gazebo default.
+origin: [47.397971057728974, 8.546163739800146]
