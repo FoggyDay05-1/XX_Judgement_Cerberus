@@ -35,7 +35,7 @@ Every full demo flight in Gazebo, with 10 % of radio packets lost, one camera co
 
 ![Three hexacopters with red motors on a workshop table, with their radio controllers](charts/drones.jpg)
 
-<p align="center"><em>The three hexacopters. Cerberus itself has only flown in simulation so far.</em></p>
+<p align="center"><em>Hardware test rig, work in progress.</em></p>
 
 ## How it works
 
