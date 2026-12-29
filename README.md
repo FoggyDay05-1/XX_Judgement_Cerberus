@@ -31,6 +31,12 @@ Every full demo flight in Gazebo, with 10 % of radio packets lost, one camera co
 
 *Percentages are shares of recorded samples, from 6 seconds after all three have joined up. The three-camera row covers the time before a drone is stopped. The last fixes keep drones clear of one flying home; they don't change how the vehicle is kept in view.*
 
+## The drones
+
+![Three hexacopters with red motors on a workshop table, with their radio controllers](charts/drones.jpg)
+
+<p align="center"><em>The three hexacopters. Cerberus itself has only flown in simulation so far.</em></p>
+
 ## How it works
 
 | Step | What it does | File |
